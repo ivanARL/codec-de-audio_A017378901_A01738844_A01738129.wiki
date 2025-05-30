@@ -30,3 +30,6 @@ Compatibilidad del entorno: El programa fue ejecutado en una Raspberry Pi con si
 Organización y acceso a recursos: Las imágenes y sonidos se organizaron dentro de una carpeta específica denominada "assets", y el programa accede a ellos mediante rutas relativas, esta estructura permitió una ejecución limpia y sin errores de carga, siempre que los recursos estén correctamente ubicados.
 
 Requisitos de interacción del usuario: El usuario debe controlar a Meowth usando el mouse y se espera que se realicen clics precisos para golpear al personaje objetivo, en caso de no lograr el golpe, el sistema proporciona retroalimentación inmediata con un sonido de fallo.
+
+
+## Análisis del código:

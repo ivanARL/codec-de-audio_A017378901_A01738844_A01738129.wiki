@@ -350,3 +350,4 @@ Errores detectados y calibración:
 
 Durante el desarrollo se detectó un problema al cargar las imágenes de los personajes, inicialmente, los archivos estaban en un formato no compatible , lo que provocaba errores de carga en la función load_image() y para solucionarlo, se reemplazaron los archivos por imágenes en formato .png con fondo transparente y se ajustaron correctamente los nombres en el código (meowth.png y pikachu.png). Esto permitió que las imágenes se cargaran sin errores y conservaran transparencia, mejorando la apariencia visual del juego.
 
+[Link de video prueba:](https://youtu.be/Ad5OR_iliVs)

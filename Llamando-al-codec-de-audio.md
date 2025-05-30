@@ -9,3 +9,18 @@ Para esta actividad, se desarrolló un programa en Python utilizando la bibliote
 * Raspberry Pi
 * Pygame
 * Editor de código (VS Code)
+
+## Metodología:
+**Para llevar a cabo la práctica, se desarrolló un juego interactivo utilizando la biblioteca Pygame para ser ejecutado en una Raspberry Pi. El procedimiento seguido fue el siguiente:**
+
+Diseño de la animación interactiva: Se definió una ventana de juego con dimensiones de 800x600 píxeles, en la cual dos personajes (Pikachu y Meowth) interactúan entre sí y Pikachu se desplaza automáticamente por la pantalla, rebotando en los bordes, mientras que Meowth es controlado por el usuario mediante el mouse, el objetivo del juego es golpear a Pikachu con Meowth.
+
+Carga de recursos gráficos y sonoros: Se creó una carpeta denominada "assets", donde se almacenaron las imágenes en formato .png de ambos personajes, así como dos archivos de sonido en formato .wav. Se programó una función para cargar y escalar las imágenes, permitiendo trabajar con transparencia y adecuar su tamaño, demás, se inicializó el módulo pygame.mixer para la gestión de efectos sonoros al momento de los impactos.
+
+Desarrollo de la lógica funcional: Se implementaron dos clases principales heredadas de pygame.sprite.Sprite: una para Meowth y otra para Pikachu. Meowth sigue la posición del mouse y ejecuta un movimiento de golpe cuando el usuario hace clic y Pikachu, por su parte, se mueve de forma autónoma y cambia de dirección al colisionar con los bordes de la ventana, si es golpeado correctamente, se activa un efecto de giro simulando desorientación.
+
+Gestión de eventos e interacción: En el ciclo principal del programa, se gestionaron los eventos del mouse y teclado, al presionar el botón del mouse, se comprueba si Meowth colisiona con Pikachu. si el golpe es exitoso, se reproduce un sonido y se activa la animación de Pikachu golpeado; en caso contrario, se reproduce un sonido diferente que simula un fallo.
+
+Ejecución en entorno real: El programa fue ejecutado desde la terminal de la Raspberry Pi mediante el comando python juego.py, lo cual permitió comprobar la interacción en tiempo real, así como la correcta visualización de los personajes y reproducción de sonidos en un entorno físico con mouse y pantalla conectados.
+
+Por otro lado, nuestras condiciones de operación, fueron:

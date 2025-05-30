@@ -176,3 +176,121 @@ class Pikachu(pygame.sprite.Sprite):
 ```
 Clase que representa al personaje Pikachu, que se mueve automáticamente, se carga su imagen, se define su área de movimiento y se inicializa su velocidad y estado (dizzy = 0 para no aturdido).
 ***
+
+```python
+
+    def update(self):
+        if self.dizzy:
+            self._spin()
+        else:
+            self._move()
+
+```
+Actualiza a Pikachu: si está aturdido gira sobre sí mismo, si no, se mueve.
+
+***
+
+```python
+
+    def _move(self):
+        newpos = self.rect.move((self.movex, self.movey))
+        if newpos.left < self.area.left or newpos.right > self.area.right:
+            self.movex = -self.movex
+            self.image = pygame.transform.flip(self.image, True, False)
+        if newpos.top < self.area.top or newpos.bottom > self.area.bottom:
+            self.movey = -self.movey
+        self.rect = self.rect.move((self.movex, self.movey))
+
+```
+Hace que Pikachu rebote dentro de los límites de la pantalla y cuando toca un borde, invierte su dirección. Si choca con los bordes laterales, también se voltea horizontalmente.
+***
+```python
+
+    def _spin(self):
+        center = self.rect.center
+        self.dizzy += 12
+        if self.dizzy >= 360:
+            self.dizzy = 0
+            self.image = self.original
+        else:
+            self.image = pygame.transform.rotate(self.original, self.dizzy)
+        self.rect = self.image.get_rect(center=center)
+
+
+```
+Cuando está aturdido, gira su imagen en incrementos de 12 grados hasta completar una vuelta completa (360°), luego vuelve a la normalidad.
+
+***
+
+```python
+    def punched(self):
+        if not self.dizzy:
+            self.dizzy = 1
+            self.original = self.image
+
+
+```
+Activa el estado de aturdimiento si no lo estaba. Guarda la imagen original para restaurarla después.
+
+***
+
+```python
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode((800, 600))
+    pygame.display.set_caption('Meowth vs Pikachu')
+    pygame.mouse.set_visible(0)
+
+```
+Inicializa Pygame, crea la ventana del juego (800x600) y oculta el cursor.
+
+***
+
+```python
+    background = pygame.Surface(screen.get_size())
+    background = background.convert()
+    background.fill((255, 255, 153))
+
+    if pygame.font:
+        font = pygame.font.Font(None, 36)
+        text = font.render("¡Meowth ataca a Pikachu!", 1, (0, 0, 0))
+        textpos = text.get_rect(centerx=background.get_width() // 2)
+        background.blit(text, textpos)
+
+
+```
+Crea el fondo amarillo y muestra un texto en la parte superior para ambientar el juego.
+
+***
+
+```python
+    screen.blit(background, (0, 0))
+    pygame.display.flip()
+
+
+
+```
+Dibuja el fondo en pantalla y actualiza la visualización.
+
+***
+
+```python
+    clock = pygame.time.Clock()
+    scratch_sound = pygame.mixer.Sound(os.path.join(data_dir, 'scratch_pcm.wav'))
+    pika_sound = pygame.mixer.Sound(os.path.join(data_dir, 'pika_pcm.wav'))
+
+```
+Se configura el reloj para limitar los FPS y se cargan los efectos de sonido.
+
+***
+
+```python
+    pikachu = Pikachu()
+    meowth = Meowth()
+    allsprites = pygame.sprite.RenderPlain((meowth, pikachu))
+
+
+```
+Se crean las instancias de ambos personajes y se agrupan para gestionarlos más fácilmente.
+
+***

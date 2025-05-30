@@ -285,12 +285,68 @@ Se configura el reloj para limitar los FPS y se cargan los efectos de sonido.
 ***
 
 ```python
-    pikachu = Pikachu()
-    meowth = Meowth()
-    allsprites = pygame.sprite.RenderPlain((meowth, pikachu))
-
+    going = True
+    while going:
+        clock.tick(60)
+        for event in pygame.event.get():
+            if event.type == QUIT or (event.type == KEYDOWN and event.key == K_ESCAPE):
+                going = False
+            elif event.type == MOUSEBUTTONDOWN:
+                if meowth.punch(pikachu):
+                    pika_sound.play()
+                    pikachu.punched()
+                else:
+                    scratch_sound.play()
+            elif event.type == MOUSEBUTTONUP:
+                meowth.unpunch()
 
 ```
-Se crean las instancias de ambos personajes y se agrupan para gestionarlos más fácilmente.
+Bucle principal del juego:
+
+* Procesa los eventos como cerrar la ventana o presionar escape.
+
+* Detecta clics: si Meowth golpea a Pikachu, suena y se aturde; si falla, suena el rasguño.
+***
+
+```python
+        allsprites.update()
+        screen.blit(background, (0, 0))
+        allsprites.draw(screen)
+        pygame.display.flip()
+
+```
+Actualiza todos los sprites, redibuja el fondo y los personajes en la pantalla.
 
 ***
+
+```python
+    pygame.quit()
+
+```
+Sale correctamente del juego.
+
+***
+
+```python
+if __name__ == '__main__':
+    main()
+
+```
+Hace que la función main() solo se ejecute si el archivo se ejecuta directamente.
+
+***
+
+## Resultados:
+
+Resultado esperado:
+
+Al ejecutar el programa con el comando python main.py en la Raspberry Pi, se espera que se despliegue una ventana gráfica de 800x600 píxeles con un fondo amarillo y un mensaje en la parte superior que diga “¡Meowth ataca a Pikachu!”, se deben visualizar dos personajes animados: Meowth, que sigue al cursor del mouse, y Pikachu, que se mueve automáticamente por la pantalla, al hacer clic con el mouse, Meowth intenta golpear a Pikachu, si el golpe es exitoso, se debe reproducir un sonido y Pikachu debe girar simulando estar aturdido; si el golpe falla, se debe reproducir un sonido diferente.
+
+Resultado obtenido:
+
+Durante la ejecución del programa, la ventana gráfica se abrió correctamente en la Raspberry Pi, mostrando el fondo amarillo y el mensaje esperado, ambos personajes se visualizaron y animaron correctamente: Meowth siguió el movimiento del cursor y Pikachu se desplazó por la pantalla y al hacer clic, se reprodujeron los sonidos según el resultado del golpe (acertado o fallido), y Pikachu giró cuando era impactado, la detección de colisiones funcionó correctamente, así como la lógica de ataque.
+
+Errores detectados y calibración:
+
+Durante el desarrollo se detectó un problema al cargar las imágenes de los personajes, inicialmente, los archivos estaban en un formato no compatible , lo que provocaba errores de carga en la función load_image() y para solucionarlo, se reemplazaron los archivos por imágenes en formato .png con fondo transparente y se ajustaron correctamente los nombres en el código (meowth.png y pikachu.png). Esto permitió que las imágenes se cargaran sin errores y conservaran transparencia, mejorando la apariencia visual del juego.
+

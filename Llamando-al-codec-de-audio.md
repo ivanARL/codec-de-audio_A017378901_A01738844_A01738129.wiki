@@ -24,3 +24,9 @@ Gestión de eventos e interacción: En el ciclo principal del programa, se gesti
 Ejecución en entorno real: El programa fue ejecutado desde la terminal de la Raspberry Pi mediante el comando python juego.py, lo cual permitió comprobar la interacción en tiempo real, así como la correcta visualización de los personajes y reproducción de sonidos en un entorno físico con mouse y pantalla conectados.
 
 Por otro lado, nuestras condiciones de operación, fueron:
+
+Compatibilidad del entorno: El programa fue ejecutado en una Raspberry Pi con sistema operativo compatible con Python 3 y la biblioteca Pygame. Se verificó que los módulos de audio y gráficos funcionaran correctamente, garantizando la estabilidad del entorno de desarrollo.
+
+Organización y acceso a recursos: Las imágenes y sonidos se organizaron dentro de una carpeta específica denominada "assets", y el programa accede a ellos mediante rutas relativas. Esta estructura permitió una ejecución limpia y sin errores de carga, siempre que los recursos estén correctamente ubicados.
+
+Requisitos de interacción del usuario: El usuario debe controlar a Meowth usando el mouse. Se espera que se realicen clics precisos para golpear al personaje objetivo. En caso de no lograr el golpe, el sistema proporciona retroalimentación inmediata con un sonido de fallo. El juego no requiere entrada de texto, haciendo que la experiencia sea accesible y fluida.

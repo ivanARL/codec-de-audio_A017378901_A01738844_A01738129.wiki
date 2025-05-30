@@ -33,3 +33,146 @@ Requisitos de interacción del usuario: El usuario debe controlar a Meowth usand
 
 
 ## Análisis del código:
+
+```python
+
+import os, pygame
+from pygame.locals import *
+from pygame import mixer
+
+```
+Se importan los módulos necesarios:
+
+* os para gestionar rutas y archivos.
+
+* pygame para gráficos y eventos.
+
+* mixer para cargar y reproducir sonidos.
+
+* pygame.locals importa constantes como QUIT, KEYDOWN, etc.
+
+***
+
+```python
+
+pygame.mixer.init()
+if not pygame.font: print('Warning, fonts disabled')
+if not pygame.mixer: print('Warning, sound disabled')
+
+
+```
+Inicializa el sistema de audio (mixer) y emite advertencias si los sistemas de fuentes o audio no están disponibles.
+***
+
+```python
+
+pygame.mixer.init()
+if not pygame.font: print('Warning, fonts disabled')
+if not pygame.mixer: print('Warning, sound disabled')
+
+
+```
+Inicializa el sistema de audio (mixer) y emite advertencias si los sistemas de fuentes o audio no están disponibles.
+***
+
+```python
+
+main_dir = os.path.split(os.path.abspath(__file__))[0]
+data_dir = os.path.join(main_dir, 'assets')
+
+```
+Se determina la carpeta base donde está el archivo Python y se crea la ruta hacia la carpeta assets, donde se almacenan las imágenes y sonidos usados por el juego.
+***
+
+
+```python
+
+def load_image(name, colorkey=None):
+    fullname = os.path.join(data_dir, name)
+    try:
+        image = pygame.image.load(fullname)
+    except pygame.error as e:
+        print('Cannot load image:', fullname)
+        raise SystemExit(str(e))
+    image = image.convert()
+    if colorkey is not None:
+        if colorkey == -1:
+            colorkey = image.get_at((0, 0))
+        image.set_colorkey(colorkey, RLEACCEL)
+    return image, image.get_rect()
+
+
+```
+Función para cargar una imagen desde la carpeta assets, Si se especifica colorkey, se hace transparente ese color (útil para sprites sin fondo). Devuelve la imagen y su rectángulo (rect) para posicionamiento.
+
+***
+```python
+
+class Meowth(pygame.sprite.Sprite):
+    def __init__(self):
+        pygame.sprite.Sprite.__init__(self)
+        original_image, self.rect = load_image('meowth.png', -1)
+
+        new_width = int(original_image.get_width() * 0.3)
+        new_height = int(original_image.get_height() * 0.3)
+        self.image = pygame.transform.scale(original_image, (new_width, new_height))
+
+        self.rect = self.image.get_rect()
+        self.punching = 0
+
+```
+Clase que representa al personaje Meowth, controlado por el jugador, se carga la imagen, se escala al 30% y se inicializa su estado (punching = 0).
+***
+
+```python
+
+    def update(self):
+        pos = pygame.mouse.get_pos()
+        self.rect.midtop = pos
+        if self.punching:
+            self.rect.move_ip(5, 10)
+
+
+```
+Actualiza la posición de Meowth para que siga al cursor, si está en modo de golpeo (punching), se desplaza un poco para simular movimiento.
+***
+
+```python
+
+    def punch(self, target):
+        if not self.punching:
+            self.punching = 1
+            hitbox = self.rect.inflate(-5, -5)
+            return hitbox.colliderect(target.rect)
+
+```
+Detecta si Meowth golpea a otro sprite (target) usando una caja de colisión reducida (inflate), retorna True si hay colisión.
+***
+
+```python
+
+    def unpunch(self):
+        self.punching = 0
+
+
+```
+Desactiva el estado de golpeo.
+***
+
+```python
+class Pikachu(pygame.sprite.Sprite):
+    def __init__(self):
+        pygame.sprite.Sprite.__init__(self)
+        self.image, self.rect = load_image('pikachu.png', -1)
+        screen = pygame.display.get_surface()
+        self.area = screen.get_rect()
+        self.rect.topleft = 10, 10
+        self.movex = 6
+        self.movey = 5
+        self.dizzy = 0
+
+
+
+```
+Clase que representa al personaje Pikachu, que se mueve automáticamente, se carga su imagen, se define su área de movimiento y se inicializa su velocidad y estado (dizzy = 0 para no aturdido).
+***

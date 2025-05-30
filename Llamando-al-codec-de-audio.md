@@ -23,7 +23,7 @@ Gestión de eventos e interacción: En el ciclo principal del programa, se gesti
 
 Ejecución en entorno real: El programa fue ejecutado desde la terminal de la Raspberry Pi mediante el comando python juego.py, lo cual permitió comprobar la interacción en tiempo real, así como la correcta visualización de los personajes y reproducción de sonidos en un entorno físico con mouse y pantalla conectados.
 
-Por otro lado, nuestras condiciones de operación, fueron:
+**Por otro lado, nuestras condiciones de operación, fueron:**
 
 Compatibilidad del entorno: El programa fue ejecutado en una Raspberry Pi con sistema operativo compatible con Python 3 y la biblioteca Pygame, se verificó que los módulos de audio y gráficos funcionaran correctamente, garantizando la estabilidad del entorno de desarrollo.
 
